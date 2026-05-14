@@ -1,0 +1,104 @@
+.sidebar {
+  width: 240px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.sidebar-logo { font-size: 20px; color: #7c7cff; }
+.sidebar-title { font-weight: 600; font-size: 15px; }
+
+.search-form { padding: 12px 12px 8px; }
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  background: #2a2a4a;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+.search-input::placeholder { color: #888; }
+.search-input:focus { border-color: #7c7cff; }
+
+.sidebar-nav { display: flex; flex-direction: column; padding: 4px 8px; gap: 1px; overflow-y: auto; }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #555;
+  padding: 12px 10px 4px;
+}
+
+.nav-item {
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #aaa;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-item:hover { background: #2a2a4a; color: #e0e0e0; }
+.nav-item.active { background: #2a2a4a; color: #fff; font-weight: 500; }
+
+/* Row wrapper so the star sits outside the NavLink */
+.nav-item-wrapper {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  position: relative;
+}
+.nav-item-wrapper:hover .nav-star-btn { opacity: 1; }
+.nav-item-wrapper .nav-item {
+  flex: 1;
+  min-width: 0;
+  padding-right: 28px;
+}
+
+.nav-item-project { padding-left: 14px; }
+.nav-project-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.nav-project-count {
+  font-size: 11px;
+  background: #2a2a4a;
+  color: #666;
+  border-radius: 10px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+.nav-star-btn {
+  position: absolute;
+  right: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px;
+  color: #555;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+  line-height: 1;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.nav-star-btn:hover { color: #f0c040; }
+.nav-star-btn.is-starred { color: #f0c040; opacity: 1; }

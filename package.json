@@ -1,0 +1,23 @@
+{
+  "name": "claude-recall",
+  "version": "0.1.0",
+  "description": "A local session browser for Claude Code",
+  "type": "module",
+  "scripts": {
+    "predev": "launchctl unload $HOME/Library/LaunchAgents/com.claude-recall.daemon.plist 2>/dev/null; lsof -ti:3842 | xargs kill 2>/dev/null; true",
+    "dev": "concurrently -n daemon,ui -c blue,green \"node --watch packages/daemon/src/index.js\" \"cd packages/ui && npm run dev\"",
+    "postdev": "launchctl load $HOME/Library/LaunchAgents/com.claude-recall.daemon.plist 2>/dev/null; true",
+    "start": "node packages/daemon/src/index.js",
+    "build:ui": "cd packages/ui && npm run build",
+    "install:all": "npm install && cd packages/ui && npm install",
+    "launchd:install": "node scripts/install-launchd.js",
+    "launchd:uninstall": "node scripts/uninstall-launchd.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  },
+  "workspaces": [
+    "packages/daemon",
+    "packages/ui"
+  ]
+}

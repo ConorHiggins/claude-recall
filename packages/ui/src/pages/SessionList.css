@@ -1,0 +1,38 @@
+.breadcrumb { font-size: 13px; color: #888; margin-bottom: 12px; }
+.breadcrumb a { color: #7c7cff; }
+.breadcrumb a:hover { text-decoration: underline; }
+.page-title { font-size: 22px; font-weight: 600; margin-bottom: 24px; }
+.empty { color: #888; }
+.page-loading { color: #888; padding: 32px; }
+
+.session-items { display: flex; flex-direction: column; gap: 12px; }
+
+.session-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.session-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); border-color: #ccc; }
+
+.session-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.session-title { font-size: 15px; font-weight: 500; color: #111; flex: 1; }
+.session-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #888;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.session-badge.has-summary { background: #e8f4ff; color: #0070c0; }
+.session-badge.stub-badge { background: #f5f5f5; color: #bbb; }
+.stub-title { color: #888; }
+
+.session-preview { font-size: 13px; color: #666; line-height: 1.4; }
+.session-meta { display: flex; gap: 16px; font-size: 12px; color: #aaa; flex-wrap: wrap; margin-top: 4px; }
