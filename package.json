@@ -8,8 +8,8 @@
     "dev": "concurrently -n daemon,ui -c blue,green \"node --watch packages/daemon/src/index.js\" \"cd packages/ui && npm run dev\"",
     "postdev": "launchctl load $HOME/Library/LaunchAgents/com.claude-recall.daemon.plist 2>/dev/null; true",
     "start": "node packages/daemon/src/index.js",
-    "build:ui": "cd packages/ui && npm run build",
-    "install:all": "npm install && cd packages/ui && npm install",
+    "build:ui": "npm run build -w @claude-recall/ui",
+    "install:all": "npm install",
     "launchd:install": "node scripts/install-launchd.js",
     "launchd:uninstall": "node scripts/uninstall-launchd.js"
   },
