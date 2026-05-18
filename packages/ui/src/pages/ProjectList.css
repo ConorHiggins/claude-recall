@@ -1,51 +1,51 @@
-.page-loading { color: #888; padding: 32px; }
-.page-title { font-size: 22px; font-weight: 600; margin-bottom: 0; color: #111; }
-.empty { color: #888; }
+.page-loading { color: var(--color-text-muted); padding: var(--space-8); }
+.page-title { font-size: var(--text-xl); font-weight: 600; margin-bottom: 0; color: var(--color-text-strong); }
+.empty { color: var(--color-text-muted); }
 
 .project-list-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
-  gap: 12px;
+  margin-bottom: var(--space-6);
+  gap: var(--space-3);
 }
 
 .sort-select {
-  font-size: 13px;
-  padding: 6px 10px;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  background: #fff;
+  font-size: var(--text-base);
+  padding: var(--space-1) 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
   color: #444;
   cursor: pointer;
   flex-shrink: 0;
 }
-.sort-select:focus { outline: none; border-color: #aaa; }
+.sort-select:focus { outline: none; border-color: var(--color-text-subtle); }
 
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .project-card {
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 10px;
-  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
   position: relative;
-  transition: box-shadow 0.15s, border-color 0.15s;
+  transition: box-shadow var(--transition), border-color var(--transition);
 }
 .project-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-color: #ccc; }
-.project-card.starred { border-color: #f0c040; background: #fffdf0; }
+.project-card.starred { border-color: var(--color-star); background: #fffdf0; }
 .project-card.starred:hover { border-color: #e0a800; box-shadow: 0 4px 16px rgba(224,168,0,0.12); }
 
-.project-name { font-size: 16px; font-weight: 600; color: #111; padding-right: 24px; }
-.project-path { font-size: 11px; color: #888; word-break: break-all; }
-.project-meta { font-size: 12px; color: #aaa; margin-top: 4px; }
+.project-name { font-size: var(--text-md); font-weight: 600; color: var(--color-text-strong); padding-right: 24px; }
+.project-path { font-size: var(--text-xs); color: var(--color-text-muted); word-break: break-all; }
+.project-meta { font-size: var(--text-sm); color: var(--color-text-subtle); margin-top: var(--space-1); }
 
 .star-btn {
   position: absolute;
@@ -54,14 +54,14 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1;
   padding: 2px;
   color: #ccc;
-  transition: color 0.15s, transform 0.1s;
-  border-radius: 4px;
+  transition: color var(--transition), transform 0.1s;
+  border-radius: var(--radius-sm);
 }
-.star-btn:hover { color: #f0c040; transform: scale(1.15); }
-.star-btn.is-starred { color: #f0c040; }
+.star-btn:hover { color: var(--color-star); transform: scale(1.15); }
+.star-btn.is-starred { color: var(--color-star); }
 .project-card:not(:hover) .star-btn:not(.is-starred) { opacity: 0; }
 .project-card:hover .star-btn:not(.is-starred) { opacity: 1; }

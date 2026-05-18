@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { SUMMARISER } from '../config.js';
 
 const SUMMARY_PROMPT = `You are summarising a Claude Code session for a developer's personal session log.
 
@@ -16,10 +17,9 @@ function getClient() {
 }
 
 function buildTranscript(turns) {
-  // Limit to avoid exceeding context — take first 40 turns, truncate each to 1000 chars
   return turns
-    .slice(0, 40)
-    .map(t => `${t.role === 'user' ? 'User' : 'Claude'}: ${t.content.slice(0, 1000)}`)
+    .slice(0, SUMMARISER.maxTurns)
+    .map(t => `${t.role === 'user' ? 'User' : 'Claude'}: ${t.content.slice(0, SUMMARISER.maxTurnLength)}`)
     .join('\n\n');
 }
 
@@ -44,8 +44,8 @@ export async function generateSummary(db, sessionId) {
   try {
     console.log(`[summariser] Generating summary for ${sessionId}...`);
     const response = await client.messages.create({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 512,
+      model: SUMMARISER.model,
+      max_tokens: SUMMARISER.maxTokens,
       messages: [
         { role: 'user', content: `${SUMMARY_PROMPT}\n\n---\n\n${transcript}` },
       ],
