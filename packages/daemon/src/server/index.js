@@ -5,10 +5,10 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { sessionsRouter } from './routes/sessions.js';
 import { hooksRouter } from './routes/hooks.js';
+import { PORT } from '../config.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const UI_DIST = join(__dirname, '../../../ui/dist');
-const PORT = 3842;
 
 export function startServer(db) {
   const app = express();
@@ -17,7 +17,7 @@ export function startServer(db) {
 
   // Allow Vite dev server origin only when no built UI is present
   if (!hasBuiltUi) {
-    app.use(cors({ origin: ['http://localhost:5173', 'http://claude-recall.localhost:5173'] }));
+    app.use(cors({ origin: 'http://localhost:5173' }));
   }
 
   app.use(express.json());
@@ -37,7 +37,7 @@ export function startServer(db) {
   }
 
   app.listen(PORT, () => {
-    console.log(`[server] Claude Recall running at http://claude-recall.localhost (port ${PORT})`);
+    console.log(`[server] Claude Recall running at http://localhost:${PORT}`);
     if (hasBuiltUi) {
       console.log('[server] Serving built UI');
     } else {

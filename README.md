@@ -13,9 +13,9 @@ A local session browser for [Claude Code](https://claude.ai/code). Browse, searc
 
 ## Requirements
 
-- macOS (the install script uses launchd and pfctl)
+- macOS (the install script uses launchd)
 - [Node.js](https://nodejs.org) 18 or later
-- [Claude Code](https://claude.ai/code)
+- [Claude Code](https://claude.ai/code) access (via subscription or API key)
 
 ## Installation
 
@@ -23,28 +23,25 @@ A local session browser for [Claude Code](https://claude.ai/code). Browse, searc
 git clone https://github.com/ConorHiggins/claude-recall.git
 cd claude-recall
 npm run install:all
-sudo npm run launchd:install
+npm run launchd:install
 ```
 
-This will:
-1. Build the UI
-2. Install a LaunchAgent so the daemon starts automatically on login
-3. Set up port forwarding (port 80 → 3842) so the app is available at **http://claude-recall.localhost**
+This will build the UI and install a LaunchAgent so the daemon starts automatically on login. Open **http://localhost:3842** in your browser.
 
 If you have an Anthropic API key and want AI-generated summaries, set it before running the install:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-sudo npm run launchd:install
+npm run launchd:install
 ```
 
 ## Uninstall
 
 ```bash
-sudo npm run launchd:uninstall
+npm run launchd:uninstall
 ```
 
-This removes the LaunchAgent, the port-forwarding LaunchDaemon, and cleans up the pfctl rules. Your session database at `~/.claude-recall/recall.db` is left in place.
+This removes the LaunchAgent. Your session database at `~/.claude-recall/recall.db` is left in place.
 
 ## Development
 

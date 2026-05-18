@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { homedir } from 'os';
+import { PORT } from '../config.js';
 
 const CLAUDE_SETTINGS_PATH = join(homedir(), '.claude', 'settings.json');
-const PORT = 3842;
 
 const SESSION_END_CMD =
   `cat | curl -s -X POST http://localhost:${PORT}/api/hooks/session-end -H 'Content-Type: application/json' -d @-`;

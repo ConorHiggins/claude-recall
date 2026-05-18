@@ -1,10 +1,67 @@
+:root {
+  /* Colors — dark surfaces (sidebar, user turns, code blocks) */
+  --color-dark: #1a1a2e;
+  --color-dark-hover: #2a2a4a;
+  --color-dark-border: #3a3a5a;
+  --color-dark-text: #e0e0e0;
+
+  /* Colors — accent */
+  --color-primary: #7c7cff;
+  --color-primary-hover: #6a6ae0;
+  --color-star: #f0c040;
+
+  /* Colors — text scale */
+  --color-text: #1a1a1a;
+  --color-text-strong: #111;
+  --color-text-mid: #333;
+  --color-text-soft: #555;
+  --color-text-dim: #666;
+  --color-text-muted: #888;
+  --color-text-subtle: #aaa;
+
+  /* Colors — surfaces & borders */
+  --color-bg: #f5f5f5;
+  --color-surface: #fff;
+  --color-surface-subtle: #f9f9f9;
+  --color-border: #e5e5e5;
+  --color-border-light: #eee;
+  --color-border-subtle: #f0f0f0;
+
+  /* Typography */
+  --font-mono: 'SF Mono', 'Fira Code', monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 22px;
+
+  /* Spacing — 4px base, each step is a whole multiple */
+  --space: 4px;
+  --space-1: var(--space);              /* 4px  */
+  --space-2: calc(var(--space) * 2);    /* 8px  */
+  --space-3: calc(var(--space) * 3);    /* 12px */
+  --space-4: calc(var(--space) * 4);    /* 16px */
+  --space-5: calc(var(--space) * 5);    /* 20px */
+  --space-6: calc(var(--space) * 6);    /* 24px */
+  --space-8: calc(var(--space) * 8);    /* 32px */
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Transitions */
+  --transition: 0.15s;
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 14px;
-  color: #1a1a1a;
-  background: #f5f5f5;
+  font-size: var(--text-md);
+  color: var(--color-text);
+  background: var(--color-bg);
   height: 100vh;
   overflow: hidden;
 }
