@@ -24,14 +24,8 @@ const PLIST_PATH = join(LAUNCH_AGENTS_DIR, `${PLIST_LABEL}.plist`);
 
 const apiKey = process.env.ANTHROPIC_API_KEY || '';
 
-// ── Build UI ──────────────────────────────────────────────────────────────────
-console.log('Building UI…');
-try {
-  execSync('npm run build:ui', { cwd: PROJECT_DIR, stdio: 'inherit' });
-} catch {
-  console.error('UI build failed. Fix build errors and re-run.');
-  process.exit(1);
-}
+// ── Install daemon dependencies ───────────────────────────────────────────────
+execSync('npm install --omit=dev', { cwd: PROJECT_DIR, stdio: 'inherit' });
 
 // ── LaunchAgent plist ─────────────────────────────────────────────────────────
 const plist = `<?xml version="1.0" encoding="UTF-8"?>
